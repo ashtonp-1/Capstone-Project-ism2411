@@ -128,8 +128,7 @@ plt.close()
 
 #6.
 # Business Question 2:
-# Which department spends the most, and on what?
-
+#2. How does spending change throughout the year?
 #Creates variables for use then prints them
 
 monthly_spending = (
@@ -203,6 +202,8 @@ plt.tight_layout()
 plt.savefig('charts/net_spending_by_department')
 plt.show()
 plt.close()
+
+# Net spending measured in millions is compared to the department
 
 #8. Saving Clean Data
 
