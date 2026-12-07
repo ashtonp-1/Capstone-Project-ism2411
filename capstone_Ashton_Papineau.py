@@ -128,6 +128,8 @@ plt.close()
 # Business Question 2:
 # Which department spends the most, and on what?
 
+#Creates variables for use then prints them
+
 monthly_spending = (
     df.dropna(subset=['invoice_date'])
     .groupby('month')['amount'].sum()
@@ -139,17 +141,63 @@ monthly_spending = (
 print('\nMonthly Net Spending:')
 print(monthly_spending)
 
+#Creates lineplot
+
 sns.lineplot(
     data=monthly_spending,
     x='month',
     y='amount',
     marker='o'
 )
+
+#Edits the Plot
+
 plt.title('Monthly Net Invoice Spending')
 plt.xlabel('Month')
-plt.ylabel('Net Amount ($)(M)')
+plt.ylabel('Net Amount ($M)')
 plt.xticks(range(1,13))
 plt.tight_layout()
 plt.savefig('charts/monthly_net_invoice_spending.png', dpi=150)
+plt.show()
+plt.close()
+
+#Shows the Collective amount spent on invoicesin the Millions by month 
+
+
+#7.
+#Business Question 3.
+# Which departments spend the most, and on what? 
+
+#Set variable
+department_spending = (
+    df.groupby('department', as_index=False)['amount']
+    .sum()
+    .sort_values('amount')
+)
+
+category_spending =df.groupby(
+    ['department', 'expense_category']
+)['amount'].sum().sort_values(ascending=False)
+
+print('\nSpending by Department:')
+print(department_spending)
+
+print('\n Spending by Department and Category')
+print(category_spending)
+
+#Seaborn Set up of chart
+
+sns.barplot(
+    data = department_spending,
+    x = 'amount',
+    y = 'department'
+)
+#Labling the Chart
+
+plt.title("Net SPending by department")
+plt.xlabel('Netamount ($M)')
+plt.ylabel('Department')
+plt.tight_layout()
+plt.savefig('charts/net_spending_by_department')
 plt.show()
 plt.close()
