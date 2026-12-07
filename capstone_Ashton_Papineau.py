@@ -66,7 +66,7 @@ print(df.isnull().sum())
 #3. derived columns
 
 # Get allowed payment days from payment terms 
-df['payment_terms_days'] = df.to_numeric(
+df['payment_terms_days'] = pd.to_numeric(
     df['payment_terms'].str.extract(r'(\d+)')[0],
     errors='coerce'
 )
@@ -90,4 +90,34 @@ print(df.groupby('department')['amount'].sum())
 #Set chart style
 sns.set_theme(style='whitegrid')
 
-#5. Business Question 1: Which vendors have the highest late-payment rates?
+#5. Business Question 1:
+# Which vendors have the highest late-payment rates?
+
+payments = df.dropna(
+    subset=['days_to_pay','payment_terms_days']
+)
+
+vendor_late = (
+    payments.groupby('vendor')['late_payment'].mean()*100
+).sort_values().reset_index(name='late_payment')
+
+term_late = (
+    payments.groupby('payment_terms')['late_payment'].mean()*100  
+).sort_values().reset_index(name='late_payment')
+
+print('\nLate Payment Rates by Vendor:')
+print(vendor_late)
+
+print('\nLate Payment Rates by Payment Terms:')
+print(term_late)
+
+#creating chart
+
+sns.barplot(data=vendor_late, x='late_payment', y='vendor')
+plt.title('Late Payment Rates by Vendor')
+plt.xlabel('Late Payment Rate (%)')
+plt.ylabel('Vendor')
+plt.tight_layout()
+plt.savefig('charts/late_payment_by_vendor.png')
+plt.show()
+plt.close()
