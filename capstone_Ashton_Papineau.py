@@ -75,3 +75,19 @@ df['payment_terms_days'] = df.to_numeric(
 df['late_payment'] =(
     df['days_to_pay'] > df['payment_terms_days']
 )
+
+#get invoice month
+df['month'] = df['invoice_date'].dt.month
+
+#4. Descriptive summary
+
+print('\nDescriptive Statistics:')
+print(df.describe())
+
+print('\nspending by department:')
+print(df.groupby('department')['amount'].sum())
+
+#Set chart style
+sns.set_theme(style='whitegrid')
+
+#5. Business Question 1: Which vendors have the highest late-payment rates?
