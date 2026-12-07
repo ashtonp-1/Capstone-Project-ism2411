@@ -111,7 +111,7 @@ print(vendor_late)
 print('\nLate Payment Rates by Payment Terms:')
 print(term_late)
 
-#creating chart
+#Creating chart
 
 sns.barplot(data=vendor_late, x='late_payment', y='vendor')
 plt.title('Late Payment Rates by Vendor')
@@ -119,5 +119,37 @@ plt.xlabel('Late Payment Rate (%)')
 plt.ylabel('Vendor')
 plt.tight_layout()
 plt.savefig('charts/late_payment_by_vendor.png')
+plt.show()
+plt.close()
+
+# Bar graph of percent rate of latepayments (x) in relation to Vendors (y).
+
+#6.
+# Business Question 2:
+# Which department spends the most, and on what?
+
+monthly_spending = (
+    df.dropna(subset=['invoice_date'])
+    .groupby('month')['amount'].sum()
+    .reindex(range(1, 13), fill_value=0)
+    .rename_axis('month')
+    .reset_index(name='amount')
+)
+
+print('\nMonthly Net Spending:')
+print(monthly_spending)
+
+sns.lineplot(
+    data=monthly_spending,
+    x='month',
+    y='amount',
+    marker='o'
+)
+plt.title('Monthly Net Invoice Spending')
+plt.xlabel('Month')
+plt.ylabel('Net Amount ($)(M)')
+plt.xticks(range(1,13))
+plt.tight_layout()
+plt.savefig('charts/monthly_net_invoice_spending.png', dpi=150)
 plt.show()
 plt.close()
