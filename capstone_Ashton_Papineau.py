@@ -21,3 +21,48 @@ print(df.head())
 df.info()
 print(df.isnull().sum())
 print(df.describe())
+
+#2. Clean the data
+
+#Standardize column names
+df.columns = df.columns.str.lower().str.replace(' ', '_', regex=False)
+
+#Fix Dates
+df['invoice_date'] = pd.to_datetime(
+    df['invoice_date'], format="mixed", errors='coerce'
+)
+
+# Remove $ signs and commas from amounts
+
+df['amount'] = pd.to_numeric(
+    df['amount'].str.replace('$', '', regex=False).str.replace(',', '', regex=False), 
+    errors='coerce'
+)
+
+#Fix capitalization, spaces, and spelling
+
+df['expense_category'] = df['expense_category'].str.strip().str.title()
+df['expense_category'] = df['expense_category'].replace({
+    'Office Supplies': 'Office Supplies',
+    'Sofware': 'Software',
+})
+
+#convert payment days to numbers
+df['days_to_pay'] = pd.to_numeric(df['days_to_pay'], errors='coerce')
+
+#fill missing departments and remove extra spaces
+df['department'] = df['department'].fillna('Unknown').str.strip()
+df['vendor'] = df['vendor'].fillna('Unknown').str.strip()
+
+#remove impossible payment time
+df.loc[df['days_to_pay'] == 9999, 'days_to_pay'] = pd.NA
+
+#remove duplicates
+df = df.drop_duplicates()
+
+print("\ncleaned data:", df.shape)
+print(df.isnull().sum())
+
+#3. derived columns
+
+# Get allowed payment days from payment terms 
