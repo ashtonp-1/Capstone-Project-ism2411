@@ -7,6 +7,8 @@
 #2. How does spending change throughout the year?
 #3. Which departments spend the most, and on what? 
 
+#Ai Disclosure - Used Built in helper in VS Code (fairly certain its an AI)
+
 #imports
 import pandas as pd
 import matplotlib.pyplot as plt
