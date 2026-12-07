@@ -66,3 +66,12 @@ print(df.isnull().sum())
 #3. derived columns
 
 # Get allowed payment days from payment terms 
+df['payment_terms_days'] = df.to_numeric(
+    df['payment_terms'].str.extract(r'(\d+)')[0],
+    errors='coerce'
+)
+
+#identify late payments
+df['late_payment'] =(
+    df['days_to_pay'] > df['payment_terms_days']
+)
