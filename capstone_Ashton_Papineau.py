@@ -201,3 +201,7 @@ plt.tight_layout()
 plt.savefig('charts/net_spending_by_department')
 plt.show()
 plt.close()
+
+#8. Saving Clean Data
+
+df.to_csv('data/clean_data.csv', index = False)

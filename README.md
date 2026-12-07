@@ -18,6 +18,6 @@
 - `accounting_report.pdf` — written report
 
 ## Business questions
-1. temp
-2. temp
-3. temp
+1. Which venders have the highest late-payment rates?
+2. How does spending change throughout the year?
+3. Which departments spend the most, and on what? 
