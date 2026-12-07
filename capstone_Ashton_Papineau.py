@@ -196,7 +196,7 @@ sns.barplot(
 )
 #Labling the Chart
 
-plt.title("Net SPending by department")
+plt.title("Net Spending by department")
 plt.xlabel('Netamount ($M)')
 plt.ylabel('Department')
 plt.tight_layout()
