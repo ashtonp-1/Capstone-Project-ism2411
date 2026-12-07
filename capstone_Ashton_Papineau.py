@@ -4,8 +4,8 @@
 
 #Business Questions:
 #1. Which venders have the highest late-payment rates?
-#2. which expense categories account for the largest net spending?
-#3. How does spending change throughout the year? 
+#2. How does spending change throughout the year?
+#3. Which departments spend the most, and on what? 
 
 #imports
 import pandas as pd
